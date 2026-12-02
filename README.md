@@ -2,6 +2,17 @@
 
 [![Autonomy stack](https://github.com/kianbqh/autonomy-stack/actions/workflows/tests.yml/badge.svg)](https://github.com/kianbqh/autonomy-stack/actions/workflows/tests.yml)
 
+A simulated robot follows the same course twice. With normal GPS it reaches the goal in **26.35 s**. A GPS bias begins **5.21 s** into the other drive. Watch the gap between the estimated and true paths as the robot approaches the second obstacle.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/replay-still.png">
+  <img src="docs/showcase/paired-replay.gif" alt="Two recorded 2-D simulations on the same map and clock. The GPS-bias run stops in collision at 16.96 s. The reference keeps driving and reaches the goal at 26.35 s.">
+</picture>
+
+[Run the interactive replay](#open-the-integrated-replay) · [View the final tracks](docs/showcase/replay-still.png) · [Check the two recorded outcomes](results/replay_integration.json)
+
+## Inside the stack
+
 I use this project to follow estimation error through mapping and control: fuse noisy sensors, register recorded LiDAR scans, learn pushing policies, and replay where the resulting trajectories diverge. A separate shelf-perception experiment trains and exports a product detector on SKU-110K.
 
 Goal-reaching and obstacle safety use **2-D synthetic worlds**. The LiDAR module processes **recorded 3-D KITTI data**, while pushing uses **3-D MuJoCo FetchPush simulation**. Each has its own data, controls and evaluation. There is no physical robot or vehicle deployment. Retail perception remains an independent offline experiment.
