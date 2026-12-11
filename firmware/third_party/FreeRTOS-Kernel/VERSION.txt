@@ -1,0 +1,1 @@
+FreeRTOS-Kernel V11.1.0 (commit dbf7055), MIT license; only the files needed for GCC/ARM_CM3 are vendored.

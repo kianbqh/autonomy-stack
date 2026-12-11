@@ -449,3 +449,34 @@ jobs:
           path: ${{ runner.temp }}/m3-learning-cpu/evidence/
           retention-days: 14
           if-no-files-found: error
+  firmware-qemu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: firmware/requirements-test.txt
+      - name: Install Cortex-M3 compiler and QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y gcc-arm-none-eabi libnewlib-arm-none-eabi libnewlib-dev qemu-system-arm make gcc
+          python -m pip install -r firmware/requirements-test.txt
+      - name: Host filters, normal QEMU pipeline and watchdog recovery
+        run: make -C firmware test
+      - name: Replay simulator IMU through firmware and EKF
+        run: python firmware/tools/imu_bridge.py run --duration 20
+      - name: Filter model, UART completeness and actual QEMU bridge
+        run: python -m pytest --capture=sys -q firmware/tests --junitxml firmware/results/bridge-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firmware-qemu-virtual-time
+          path: firmware/results/
+          if-no-files-found: error

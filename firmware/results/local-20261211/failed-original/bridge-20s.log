@@ -1,0 +1,51 @@
+   text	   data	    bss	    dec	    hex	filename
+  29052	     84	  81164	 110300	  1aedc	build/imu/firmware.elf
+{
+  "seed": 0,
+  "duration_s": 20.0,
+  "samples": 2000,
+  "fc_hz": 10.0,
+  "coeffs_q14": {
+    "b0": 1105,
+    "b1": 2210,
+    "b2": 1105,
+    "a1": -18727,
+    "a2": 6763
+  },
+  "firmware_vs_python_model_mismatches": 1,
+  "accel_rmse_vs_truth_m_s2": {
+    "raw": 0.150736339631227,
+    "firmware_filtered": 0.08446146727577702
+  },
+  "ekf_position_rmse_m": {
+    "raw_accel": 0.7125951442334462,
+    "firmware_filtered_accel": 0.7116856649819862,
+    "true_accel_oracle": 0.7126940963009091
+  }
+}
+RESULT phase0 irq_entry   n=1000 min=0.00us mean=0.00us p50=0.00us p99=0.24us max=0.24us
+RESULT phase0 isr_to_task n=1000 min=3.32us mean=3.36us p50=3.36us p99=4.52us max=4.52us
+RESULT phase0 isr_to_out  n=1000 min=11.36us mean=11.44us p50=11.56us p99=12.52us max=12.52us
+RESULT phase0 temp_jitter n=499 min=10000.00us mean=2500000.00us p50=4990000.00us p99=4990000.00us max=4990000.00us
+RESULT phase1 irq_entry   n=500 min=0.00us mean=0.00us p50=0.00us p99=0.24us max=0.24us
+RESULT phase1 isr_to_task n=500 min=3.32us mean=3.40us p50=3.36us p99=4.52us max=4.52us
+RESULT phase1 isr_to_out  n=500 min=11.36us mean=11.48us p50=11.56us p99=12.52us max=12.52us
+RESULT phase1 temp_jitter n=500 min=4999000.00us mean=4999000.00us p50=4999000.00us p99=4999000.00us max=4999000.00us
+RESULT phase2 irq_entry   n=1000 min=0.00us mean=0.00us p50=0.00us p99=0.12us max=0.28us
+RESULT phase2 isr_to_task n=1000 min=3.32us mean=3.40us p50=3.36us p99=4.56us max=4.60us
+RESULT phase2 isr_to_out  n=1000 min=11.40us mean=11.52us p50=11.56us p99=12.72us max=12.72us
+RESULT phase2 temp_jitter n=1000 min=4999000.00us mean=4999429.96us p50=5001002.80us p99=5001002.80us max=5001002.80us
+RESULT filter accel  samples=2500 noise_reduction=5.4dB
+RESULT filter temp   samples=1999 noise_reduction=12.7dB
+RESULT tasks (cpu share over whole run, stack headroom in words):
+RESULT   task Logger     prio=2 cpu=0.0% stack_free=445
+RESULT   task IDLE       prio=0 cpu=39.9% stack_free=140
+RESULT   task Temp       prio=3 cpu=0.0% stack_free=212
+RESULT   task Watchdog   prio=2 cpu=0.0% stack_free=212
+RESULT   task Accel      prio=6 cpu=0.0% stack_free=222
+RESULT   task Filter     prio=5 cpu=0.1% stack_free=324
+RESULT   task Tmr Svc    prio=7 cpu=0.0% stack_free=224
+RESULT   task BurstHog   prio=4 cpu=11.4% stack_free=136
+RESULT   task LowHog     prio=1 cpu=48.4% stack_free=148
+RESULT drops isr=0 filter=0 accel_samples=2500/2000
+RESULT PASS

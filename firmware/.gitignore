@@ -1,0 +1,5 @@
+build/
+results/*
+!results/local-20261211/
+!results/local-20261211/*.log
+!results/local-20261211/**/*.log

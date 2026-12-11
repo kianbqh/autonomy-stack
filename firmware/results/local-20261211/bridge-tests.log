@@ -1,0 +1,4 @@
+...   text	   data	    bss	    dec	    hex	filename
+  23484	     84	  78364	 101932	  18e2c	build/imu/firmware.elf
+.                                                                     [100%]
+4 passed in 8.94s

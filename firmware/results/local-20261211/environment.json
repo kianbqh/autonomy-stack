@@ -1,0 +1,142 @@
+{
+  "recorded_utc": "2026-12-11T14:07:55.111915+00:00",
+  "acceptance_run_start_utc": "2026-12-11T14:02:31Z",
+  "acceptance_run_end_utc": "2026-12-11T14:03:14Z",
+  "scope": "Local WSL2, synthetic sensors, emulated Cortex-M3; QEMU icount virtual time, not physical MCU timing",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "wsl_distro": "local WSL2 (label generalized for publication)",
+  "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+  "python_executable": "/opt/codex-resume/f3-firmware-dec2026/venv/bin/python",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pytest": "9.2.0"
+  },
+  "archive": {
+    "archive_name": "F3_autonomy-stack_firmware.zip",
+    "archive_sha256": "e208c4934332e4c42f29759f2daa0d018b195cf721acb87d1d2463e1b7fc7f91"
+  },
+  "git_base_head_before_firmware_commit": "b0c1ed9951f8cfc82e5108fce25e48417b58168c",
+  "gcc": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers\n",
+  "gcc_host": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "qemu_flags": "-M mps2-an385 -nographic -monitor none -serial stdio -semihosting-config enable=on,target=native -icount shift=3,align=off,sleep=off",
+  "rtos": "FreeRTOS-Kernel V11.1.0, vendored MIT ARM_CM3 port",
+  "tool_setup": "Downloaded Ubuntu packages extracted into private G-backed WSL sysroot; no apt installation or shared Python changes",
+  "tool_deb_hashes": "0beec20d005bb4b3138ac9c99ab7c10a06acaf1ea1ad4e10ad760e56561edd58  /opt/codex-resume/f3-firmware-dec2026/debs/acl_2.3.2-1build1.1_amd64.deb\n542aff2395eb912a56833e11a78076342779689d8fede7adcf08d1d6b0d0cd8b  /opt/codex-resume/f3-firmware-dec2026/debs/adduser_3.137ubuntu1_all.deb\n2aab2d6a7e4c21ce33462f8b52b972e2a8e4597e79b5add5502e2d1f3e543472  /opt/codex-resume/f3-firmware-dec2026/debs/binutils-arm-none-eabi_2.42-1ubuntu1+23_amd64.deb\n519a5d0e5292a4b4861f69ae96e8918149bfd1646072ca53451ccfb8c5a91948  /opt/codex-resume/f3-firmware-dec2026/debs/gcc-arm-none-eabi_15%3a13.2.rel1-2_amd64.deb\n433212b33e26d424605c01cec1de33b63f2cc12870987b4cb7b3625baba66a19  /opt/codex-resume/f3-firmware-dec2026/debs/libaio1t64_0.3.113-6build1.1_amd64.deb\n502ad7fc6fa9d27a91a158ba08257a31dfab9fc26132aeb768dbc42db9c068c8  /opt/codex-resume/f3-firmware-dec2026/debs/libasound2-data_1.2.11-1ubuntu0.6_all.deb\n6a06c3182e0299803bc51b58ba0b00ebdc675913df537a1560b3b47c4054582f  /opt/codex-resume/f3-firmware-dec2026/debs/libasound2t64_1.2.11-1ubuntu0.6_amd64.deb\n5654cbb145c2b299472cd208dd06c7dc09bf06cad4c4663fc42a865a51a0d96f  /opt/codex-resume/f3-firmware-dec2026/debs/libbpf1_1%3a1.3.0-2build2_amd64.deb\n82272b3090c912e45d92ff7ed200de289c47e504513559377a6f6c5a372cbcf5  /opt/codex-resume/f3-firmware-dec2026/debs/libbrlapi0.8_6.6-4ubuntu5_amd64.deb\n7a75de14b0fdff2828a3d218a49e7fe4da2df533185ba9ccbabd0647db05e33c  /opt/codex-resume/f3-firmware-dec2026/debs/libcacard0_1%3a2.8.0-3build4_amd64.deb\nc6629b49c79343fb11ae404aeaa3156f051168da6c6d3d9d8d516acd94705061  /opt/codex-resume/f3-firmware-dec2026/debs/libdaxctl1_77-2ubuntu2_amd64.deb\n5c801e4dcaa377b8d122f55551d9a1b846c75f126608ab053636c1472b44a008  /opt/codex-resume/f3-firmware-dec2026/debs/libelf1t64_0.190-1.1ubuntu0.2_amd64.deb\n274d20dfab9d6b216b5de85446a93f6ce5b2cd82c847b8dfdc508577f76eb96a  /opt/codex-resume/f3-firmware-dec2026/debs/libfdt1_1.7.0-2build1_amd64.deb\n3042159c6d7d4dcb3df9d49cd21e49ecb57f4ba8c4153a72102f512a4fc534a2  /opt/codex-resume/f3-firmware-dec2026/debs/libfuse3-3_3.14.0-5build1_amd64.deb\nff1b650f655b36dfe202fdbae6bb02b363c7257b6dd23e4f95ab61f716190df3  /opt/codex-resume/f3-firmware-dec2026/debs/libglib2.0-0t64_2.80.0-6ubuntu3.10_amd64.deb\n8489558105ee1d1c65ae6e0f1bac0e9b15f314a68f106ee9a63c89821242bd8e  /opt/codex-resume/f3-firmware-dec2026/debs/libibverbs1_50.0-2ubuntu0.2_amd64.deb\nf68b5b23bc8a1688fb787d2aed7e2cdf895a73022f6a5025e183162dac4500b2  /opt/codex-resume/f3-firmware-dec2026/debs/libjpeg-turbo8_2.1.5-2ubuntu2_amd64.deb\n4d6ed682972bddf62af158a06d68a0dda497e421423b7ca92fb450b3d9ceaac9  /opt/codex-resume/f3-firmware-dec2026/debs/libjpeg8_8c-2ubuntu11_amd64.deb\na9cbdc424bc0a5c8af3d6445488a48de76df5ff4d76b7dab8aaf88f712358bbc  /opt/codex-resume/f3-firmware-dec2026/debs/libkmod2_31+20240202-2ubuntu7.2_amd64.deb\n4eab53588a8fa9e3192635e118c2d91bc069cde46a4a3785c77a0bb1ae001d02  /opt/codex-resume/f3-firmware-dec2026/debs/libndctl6_77-2ubuntu2_amd64.deb\n9af508599193d07c9460897d01a36af46a2707765bd6941e27c6d0747859b0eb  /opt/codex-resume/f3-firmware-dec2026/debs/libnewlib-arm-none-eabi_4.4.0.20231231-2_all.deb\nf945b12c3abc844e76eebc28cf7d99e9aefd7caec39583116ef29556b3c52414  /opt/codex-resume/f3-firmware-dec2026/debs/libnewlib-dev_4.4.0.20231231-2_all.deb\n15b3f61db753dc3db6f62f4259f8b822299343e500886776486612a13a2ed247  /opt/codex-resume/f3-firmware-dec2026/debs/libnl-3-200_3.7.0-0.3build1.1_amd64.deb\nc9dbd29cb7fdcf1a0587726cbc5432a7d3e81242108dfcfa2dd6716c44c74d4d  /opt/codex-resume/f3-firmware-dec2026/debs/libnl-route-3-200_3.7.0-0.3build1.1_amd64.deb\ne579e72d091f6c7a13f5a756c31065b15aae5b81840d61b069355aa2283c07b4  /opt/codex-resume/f3-firmware-dec2026/debs/libnspr4_2%3a4.35-1.1build1_amd64.deb\ne11fdf8c09a068d0f0c3fd90ed971253dfed7227cc20d3d487fd615d4771f1bb  /opt/codex-resume/f3-firmware-dec2026/debs/libnss3_2%3a3.98-1ubuntu0.3_amd64.deb\nf333b8edf6f0b705c19f2a67008194df66f7aab0fa2350dc98510569a033ff29  /opt/codex-resume/f3-firmware-dec2026/debs/libnuma1_2.0.18-1ubuntu0.24.04.1_amd64.deb\n703bacc9204a7ecc24486ac8c96d15d0b9e2c91c385388e132ad4fd8f56f035a  /opt/codex-resume/f3-firmware-dec2026/debs/libpcsclite1_2.0.3-1build1_amd64.deb\nd9c2931c4c424615eeab9dd5ae08bfc608b84e803c1d3ccddf319270db213421  /opt/codex-resume/f3-firmware-dec2026/debs/libpixman-1-0_0.42.2-1build1_amd64.deb\n8f1be1cc834a98f0cf5c0950153f7f939a0c2c92095e98cd7bb40c752c545c1b  /opt/codex-resume/f3-firmware-dec2026/debs/libpmem1_1.13.1-1.1ubuntu2_amd64.deb\n863d6abb089b2820ceba98e6b18f06eaacc55f9b05827001e7b4021a9a7b246c  /opt/codex-resume/f3-firmware-dec2026/debs/libpng16-16t64_1.6.43-5ubuntu0.7_amd64.deb\n7b7cc2fa16564bf301751b43d05d16f0846288b080d9a25a92a691d0df33fc68  /opt/codex-resume/f3-firmware-dec2026/debs/librdmacm1t64_50.0-2ubuntu0.2_amd64.deb\n6e9e95a9ff7b71109f059d0521663b6057e588409d76953e964276a82e06c8cb  /opt/codex-resume/f3-firmware-dec2026/debs/libsasl2-2_2.1.28+dfsg1-5ubuntu3.2_amd64.deb\n1c45409d23646a2526f88ac894e415ea8a111e967a0f4904632b66262b3bb536  /opt/codex-resume/f3-firmware-dec2026/debs/libsasl2-modules-db_2.1.28+dfsg1-5ubuntu3.2_amd64.deb\n4efa2d1c509de4d10fe965e86a3d864bf542996caf476d9111fd882c73857164  /opt/codex-resume/f3-firmware-dec2026/debs/libslirp0_4.7.0-1ubuntu3.1_amd64.deb\nc2aef62accee92a06263c3ad4ef46132c13e409b54296c44792a20491830a7b0  /opt/codex-resume/f3-firmware-dec2026/debs/liburing2_2.5-1build1_amd64.deb\nd59e679a82ee2b724c556397e831e879936adbe8a007705872b65a5e1ec887b5  /opt/codex-resume/f3-firmware-dec2026/debs/libusb-1.0-0_2%3a1.0.27-1_amd64.deb\n78be9176f05512bcac369fcada499686b1dd34320965d27e3405c7aacbc4e461  /opt/codex-resume/f3-firmware-dec2026/debs/libusbredirparser1t64_0.13.0-2.1build1_amd64.deb\nb3fbe4e40b54dc14556aacb781bf67e9585721d17ebb52090e1062ac09cb71cc  /opt/codex-resume/f3-firmware-dec2026/debs/qemu-system-arm_1%3a8.2.2+ds-0ubuntu1.20_amd64.deb\n829158405b08173620ab323508815310d130eb3627b21eb1941dc4be6b24e9ec  /opt/codex-resume/f3-firmware-dec2026/debs/qemu-system-common_1%3a8.2.2+ds-0ubuntu1.20_amd64.deb\n8ab5e5d7d35b9babe2661b7b02cf52ba3c97c7a389aeae938b952cdaf12a227b  /opt/codex-resume/f3-firmware-dec2026/debs/qemu-system-data_1%3a8.2.2+ds-0ubuntu1.20_all.deb\n",
+  "commands_passed": [
+    {
+      "command": "make -C firmware test",
+      "exit_code": 0,
+      "host_passed": 17,
+      "qemu_pipeline": "PASS",
+      "watchdog_recovery": "PASS"
+    },
+    {
+      "command": "python firmware/tools/imu_bridge.py run --duration 20",
+      "exit_code": 0,
+      "seed": 0,
+      "samples": 2000,
+      "mismatches": 0
+    },
+    {
+      "command": "python -m pytest --capture=sys -q firmware/tests",
+      "exit_code": 0,
+      "passed": 4,
+      "skipped": 0
+    }
+  ],
+  "source_sha256": {
+    "firmware/Makefile": "99f99d7ee0aab34d909d158bfc60b9021c191f1adedbcef6309cef0f4598b847",
+    "firmware/linker/mps2_an385.ld": "ee9ec18dd598e14abd4f0fc34ad14c6406b10a08296a00efaed10f0dbf1e71ff",
+    "firmware/src/FreeRTOSConfig.h": "d3a3fd8df7332268aa0b0c8732b4229568d069e704866bf77789ab0ac14ae5a5",
+    "firmware/src/fixed_filter.c": "e4fc5c8c96f4733ab11a5c51bad4984d0a70c25f8dd61943d0c9666066b4bf6c",
+    "firmware/src/fixed_filter.h": "4a505bc598db895b73fa8cacd0f7fbdc236a2f7893128275276bfc27ae9810b3",
+    "firmware/src/hw.c": "2ef92f59fe9a2ac02fa7bc7ea34c6fbea174a869a0a8327ef18ff4316190ac0c",
+    "firmware/src/hw.h": "624dd9eb9956cb2d43876b5165429d0d086d9f930c0ef7b9674364e957242c5d",
+    "firmware/src/main.c": "5e639cb239939946dc1308a44976c54e270641e1283011ed92cc54b6f6cb7747",
+    "firmware/src/sensor_sim.c": "bdbc38b1a8f847fe343efe64794abb2ba5f502a8246655314ae7f52623eb32ec",
+    "firmware/src/sensor_sim.h": "c50930039f7ec77bdcf6f1bd154968f217a924ea23fc4828715a593319975fdd",
+    "firmware/src/sine_table.h": "4250d5aaa3bac644cc48583ddbb97df8eee04de175bf028f5e177dd2010627c4",
+    "firmware/src/startup.c": "3a60b9a3754364e05e18a2e6f7f892ee8bf2321b31ce9a0f83e836481e8691fb",
+    "firmware/src/stats.c": "c4f9aec4774ff7b92a921785adac558d0a17ca99ab05507bcd4ce0b1b34484c9",
+    "firmware/src/stats.h": "41aabf6d41b629b1f60ece4d2e099c47221911db4bc0280bdfcb10c499cef073",
+    "firmware/src/uart.c": "2126f8e7010b4a480601a67ee3ad38cf465651489013fdeeb3a10ab7c11dadc8",
+    "firmware/src/uart.h": "37fe70fb73c80c5cbb122242ff82e6f97ef1c4867f424d7275d4d27658ee657e",
+    "firmware/tests/host/test_main.c": "c4a2e4ba93a9879d1574a803f8e86553ed9b1af06ee1a782511266b4cc63fb61",
+    "firmware/tests/test_bridge.py": "ce8989dcd18d63b4a818e0bcef92b53bb5acb93d1d1ffe8dba8e1c9ad661f4d6",
+    "firmware/third_party/FreeRTOS-Kernel/event_groups.c": "b163f5ccf86f49a43f684b1dc96b710ae39d39eb40579a936d5c9796b73c8127",
+    "firmware/third_party/FreeRTOS-Kernel/include/FreeRTOS.h": "189d9626143b76b1a948a612c051617052f16b3e193324cc96b20e0eb4b8a103",
+    "firmware/third_party/FreeRTOS-Kernel/include/StackMacros.h": "129a0acee3ad207d64127e536ce87a9a3566e9268e05a108790a0c51b0e49891",
+    "firmware/third_party/FreeRTOS-Kernel/include/atomic.h": "499c8e2d4adec5c1f92d243be90b31f4ff9b74dffda2e9ab02ca47fcae9b96d6",
+    "firmware/third_party/FreeRTOS-Kernel/include/croutine.h": "2bb704db1951c9e97b3f3342d191038cb918aac8fee4f06f3ef35c4a651686d0",
+    "firmware/third_party/FreeRTOS-Kernel/include/deprecated_definitions.h": "157c9b113297981d1944d37826e10955be95ae4158483ddfaf2f287d0e02e024",
+    "firmware/third_party/FreeRTOS-Kernel/include/event_groups.h": "fb936e87b90f351b9db324b917ed51c7c45ac9d53a585ad2b255351ab975762f",
+    "firmware/third_party/FreeRTOS-Kernel/include/list.h": "e18c1bd8dffddc0608112f3e47f28962dc8df916984e68286bbc9a9fa4f83d7c",
+    "firmware/third_party/FreeRTOS-Kernel/include/message_buffer.h": "e9a981c053ca946041adf3777eef48a8a79513efd4f2fb26d712d72c72ac25a0",
+    "firmware/third_party/FreeRTOS-Kernel/include/mpu_prototypes.h": "c2e3bb81be1bc582717a652d7a06e4de90ff947376d0bc8d3c1030be35fe82af",
+    "firmware/third_party/FreeRTOS-Kernel/include/mpu_syscall_numbers.h": "6701d2eac55e478e90d62ff2947b0d2c7f5157f3b344bcfec47ac80186c57816",
+    "firmware/third_party/FreeRTOS-Kernel/include/mpu_wrappers.h": "b2dd748823dce76d42a15a7a00e1bad3140eaaf615487716d3eca4763e0ac9bc",
+    "firmware/third_party/FreeRTOS-Kernel/include/newlib-freertos.h": "fe93d3f7609f3897b8d429b7a2c335f03c4b96a47614973880c490a1c6a5152c",
+    "firmware/third_party/FreeRTOS-Kernel/include/picolibc-freertos.h": "7c0640a34b316f53c6b59f97248474bc06f1d543165db9871889a0fd2c4b62b1",
+    "firmware/third_party/FreeRTOS-Kernel/include/portable.h": "973c26ded2da7465cc843cf888d88bfc4e5bf9bb4099b48b131082eb95d35222",
+    "firmware/third_party/FreeRTOS-Kernel/include/projdefs.h": "05308062697b6093618d4b7110dbf125c5b4839072680d3b7239bc2644082347",
+    "firmware/third_party/FreeRTOS-Kernel/include/queue.h": "acaf6a17c7eb7106cbf4f0c6ba1438fb881127f9f4dae8085582dea8467659c0",
+    "firmware/third_party/FreeRTOS-Kernel/include/semphr.h": "454fae279911c48b3636b341c77ecd18a00abc8c50206b9e83cf7d4ae2bccd7f",
+    "firmware/third_party/FreeRTOS-Kernel/include/stack_macros.h": "022a341340eee8fbc21fc7fac1aafa3e6a9a720a24e91ea718af0b46fe843052",
+    "firmware/third_party/FreeRTOS-Kernel/include/stream_buffer.h": "7c9b13d0f5c52f3b797a791dfb2ef3573a145063b675925397122a056e7c9c44",
+    "firmware/third_party/FreeRTOS-Kernel/include/task.h": "f3a76f99198a537ffce4b7876566502e7156a4fbd5b57b56f213bb7884b772c9",
+    "firmware/third_party/FreeRTOS-Kernel/include/timers.h": "14c35d6830037b75612ad1f60367bd7a8e80122d9c8612ff4eaebaf5917b9924",
+    "firmware/third_party/FreeRTOS-Kernel/list.c": "e0a4d7a061e86ccb8ee4e08b0c1229c51d8c0a7a6f1c51c45083314f2e42b297",
+    "firmware/third_party/FreeRTOS-Kernel/portable/GCC/ARM_CM3/port.c": "037f78c536c8cf8dff0cc46b5a0f11e997fdbed1828ad6072a18d4848d7a9f3b",
+    "firmware/third_party/FreeRTOS-Kernel/portable/GCC/ARM_CM3/portmacro.h": "8cd1066faa43ef966ec0e971dabdd82b5f2f00bd38ea86de84969dd7833072f7",
+    "firmware/third_party/FreeRTOS-Kernel/portable/MemMang/heap_4.c": "8f7516b63745685937900c41cae21041496e6f4310cbbbb3988500c144f9441a",
+    "firmware/third_party/FreeRTOS-Kernel/queue.c": "e66b73eb6dd7e6b2ccd121ab8d7345ab9698cd655b32171476643284e6dc4f4a",
+    "firmware/third_party/FreeRTOS-Kernel/tasks.c": "6a54883765441f12b45b7f2e36838727e8e0aa872054df30c814c473ee3e4149",
+    "firmware/third_party/FreeRTOS-Kernel/timers.c": "7f91da3b57555aa016c8bc91f90edd348268a8bca42d035d9d53c0e9cbdc40b3",
+    "firmware/tools/imu_bridge.py": "db167e867e4c70b4f80b9ed952a814d7d36591bbbf6acba2d6fc13a6f3565981",
+    "fusion_core/ekf.py": "585a344316bd3d7655d6b570b7d4e38afac7704c8ea0657778ea03e322ee30b3",
+    "fusion_core/sim.py": "aa02f78ddefa58d34d4c903ef1c438a7de5be3faccf6c73d8222dd4433433220"
+  },
+  "normal_firmware_elf_sha256": "d9923e73b79b5e75cb5424c9568e190b99b4ebb0d972406abfbaa71d1d29c960",
+  "fault_firmware_elf_sha256": "af77d8586a16e0b6d99319b53b2666c21e5cc849dcd4098e2bfcca5b787ee6a8",
+  "bridge_20s_firmware_elf_sha256": "3111e9c9bef4b12781bdb500b0172a4c8921f73ffe8adfea28713cf428b9094c",
+  "normal_firmware_sections_bytes": {
+    "text": 20908,
+    "data": 84,
+    "bss": 77160
+  },
+  "failed_initial_bridge_retained": {
+    "exit_code": 1,
+    "mismatches": 1,
+    "processed_samples": 2500,
+    "trace_samples": 2000,
+    "corrections": [
+      "Stop replay timer after finite trace; do not overwrite the final filtered sample",
+      "Keep replay core active to remove observed WFI/icount timer drift",
+      "Require exact replay sample count and successful QEMU exit status"
+    ]
+  },
+  "artifact_sha256": {
+    "bridge-20s.log": "c6f71885cd6bf813669912c0c17f1815dc56bc81a4ec0f831459aeaa186db2db",
+    "bridge-junit.xml": "935843138493e6d079a6586577cc807410730f9095c46c7f71a069b9bdcbd697",
+    "bridge-tests.log": "cef39b199ef912e11149b84ee7b44aacba3abb619284ceb132d7df1e492470ba",
+    "failed-original/bridge-20s.log": "5ca3b384c93dc483df9eeefe8aaaa34a7ba4e753066061c0a460eb95482c7f3b",
+    "failed-original/firmware_uart.log": "5ad6eb93038ab08c3354b88c96e140109652b6317021643329178834305a0707",
+    "failed-original/imu_bridge_result.json": "341aac475f152f9a334665a4d799a80f8b5ca2ef9667c9b6bf99da5d838491d1",
+    "failed-original/imu_trace.h": "40406075eed6e05148bbbccfd82d040796407c15bd1d59707a5b7f2506a4dfe6",
+    "fault.log": "e1c24476b10ede7686b653e863fbe39c0d543fbe91585d417eca66c6915812b4",
+    "firmware_uart.log": "3706d8dbb178c805e287eb10f3ba6d134acb1bf172775a68eaa12fca75897093",
+    "imu_bridge_result.json": "91bdc4deea19d64e7b5fbbf324f6a136d02ab29784f9ef0897309cf7e1432cbf",
+    "imu_trace.h": "40406075eed6e05148bbbccfd82d040796407c15bd1d59707a5b7f2506a4dfe6",
+    "make-test.log": "e50d041e4ddf2ac816a80492163d7b654d2e31aa964798ed1db6f07fa1c42ecb",
+    "python-freeze.txt": "6174321ebad9bc686ba34af44eae7b7f3cff073620d7ea53acb06b766bde9c68",
+    "run.log": "602a0b16bbd05e92e83bdc59c96e0b13eaa1e72a3f05988a944acec9649c1f91",
+    "tool-deb-sha256.txt": "f0148708cd0dd9498a4daf5cba4efcf4e39a9ef8c8a9d7543a76446d920f7478"
+  },
+  "public_redactions": {
+    "private_drive_ids_omitted": true,
+    "machine_hostname_omitted_from_junit": true,
+    "raw_originals_retained_in_private_numbered_evidence": true
+  }
+}

@@ -1,0 +1,2 @@
+results/local-20261211/*.log -text whitespace=cr-at-eol
+results/local-20261211/**/*.log -text whitespace=cr-at-eol

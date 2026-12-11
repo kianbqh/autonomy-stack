@@ -1,0 +1,49 @@
+BOOT: FreeRTOS V11.1.0 sensor pipeline on mps2-an385 (Cortex-M3 @ 25 MHz), fault_inject=0
+[ 1000 ms] phase=0 accel=1000 temp=99 drops(isr=0,filter=0) q_isr_free=16
+[ 2000 ms] phase=0 accel=2000 temp=199 drops(isr=0,filter=0) q_isr_free=16
+[ 3000 ms] phase=0 accel=3000 temp=299 drops(isr=0,filter=0) q_isr_free=16
+[ 4000 ms] phase=0 accel=4000 temp=399 drops(isr=0,filter=0) q_isr_free=16
+[ 5000 ms] phase=0 accel=5000 temp=499 drops(isr=0,filter=0) q_isr_free=16
+=== phase 1: +low-prio hog ===
+[ 6000 ms] phase=1 accel=6000 temp=599 drops(isr=0,filter=0) q_isr_free=16
+[ 7000 ms] phase=1 accel=7000 temp=699 drops(isr=0,filter=0) q_isr_free=16
+[ 8000 ms] phase=1 accel=8000 temp=799 drops(isr=0,filter=0) q_isr_free=16
+[ 9000 ms] phase=1 accel=9000 temp=899 drops(isr=0,filter=0) q_isr_free=16
+[10000 ms] phase=1 accel=10000 temp=999 drops(isr=0,filter=0) q_isr_free=16
+=== phase 2: +burst hog (prio 4) ===
+[11000 ms] phase=2 accel=10999 temp=1099 drops(isr=0,filter=0) q_isr_free=16
+[12000 ms] phase=2 accel=11999 temp=1199 drops(isr=0,filter=0) q_isr_free=16
+[13000 ms] phase=2 accel=12999 temp=1299 drops(isr=0,filter=0) q_isr_free=16
+[14000 ms] phase=2 accel=13999 temp=1399 drops(isr=0,filter=0) q_isr_free=16
+[15000 ms] phase=2 accel=15000 temp=1499 drops(isr=0,filter=0) q_isr_free=16
+
+===== FINAL REPORT (15 s, timer tick = 40 ns, times are QEMU virtual time) =====
+--- phase0: baseline
+RESULT phase0 irq_entry   n=5000 min=0.00us mean=0.00us p50=0.00us p99=0.32us max=0.32us
+RESULT phase0 isr_to_task n=5000 min=3.52us mean=3.52us p50=3.56us p99=3.56us max=4.68us
+RESULT phase0 isr_to_out  n=5000 min=11.56us mean=11.72us p50=11.76us p99=13.24us max=13.24us
+RESULT phase0 temp_jitter n=499 min=0.00us mean=0.00us p50=0.00us p99=0.00us max=0.00us
+--- phase1: +low-prio hog
+RESULT phase1 irq_entry   n=5000 min=0.00us mean=0.00us p50=0.00us p99=0.32us max=0.32us
+RESULT phase1 isr_to_task n=5000 min=3.52us mean=3.52us p50=3.56us p99=3.56us max=4.68us
+RESULT phase1 isr_to_out  n=5000 min=11.56us mean=11.72us p50=11.76us p99=13.24us max=13.24us
+RESULT phase1 temp_jitter n=500 min=0.00us mean=0.00us p50=0.00us p99=0.00us max=0.00us
+--- phase2: +burst hog (prio 4)
+RESULT phase2 irq_entry   n=5000 min=0.00us mean=0.00us p50=0.00us p99=0.44us max=0.72us
+RESULT phase2 isr_to_task n=5000 min=3.52us mean=3.52us p50=3.56us p99=3.76us max=4.92us
+RESULT phase2 isr_to_out  n=5000 min=11.52us mean=11.68us p50=11.76us p99=13.28us max=13.28us
+RESULT phase2 temp_jitter n=500 min=0.00us mean=440.32us p50=9.96us p99=2019.96us max=2020.24us
+RESULT filter accel  samples=15000 noise_reduction=9.7dB
+RESULT filter temp   samples=1499 noise_reduction=12.6dB
+RESULT tasks (cpu share over whole run, stack headroom in words):
+RESULT   task Logger     prio=2 cpu=0.0% stack_free=445
+RESULT   task IDLE       prio=0 cpu=32.8% stack_free=140
+RESULT   task Temp       prio=3 cpu=0.0% stack_free=212
+RESULT   task Watchdog   prio=2 cpu=0.0% stack_free=212
+RESULT   task Accel      prio=6 cpu=0.7% stack_free=222
+RESULT   task Filter     prio=5 cpu=0.7% stack_free=324
+RESULT   task Tmr Svc    prio=7 cpu=0.0% stack_free=224
+RESULT   task BurstHog   prio=4 cpu=9.4% stack_free=122
+RESULT   task LowHog     prio=1 cpu=56.2% stack_free=148
+RESULT drops isr=0 filter=0 accel_samples=15000/15000
+RESULT PASS

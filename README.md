@@ -75,8 +75,11 @@ Open `http://127.0.0.1:5176`. The command reruns two recorded safety cases, chec
 | Native Windows RTX 3080 rendering | 10k / 100k / 1M points: 535.30 / 572.39 / 433.20 FPS | [Every frame interval and renderer](viz/results/native-gpu/bench.json) |
 | Full SKU-110K detector | YOLO11s, 100 epochs; official 588-image validation mAP50 0.9281 / mAP50–95 0.5782 | [Training and validation](perception/results/train_full_3080.json) |
 | Detector ONNX export, CPU raw forward | 52.5 ms p50 / 53.9 ms p95, batch 1, four threads; raw output parity passed | [All timing samples and model hashes](perception/results/onnx_bench_full.json) |
+| FreeRTOS IMU, QEMU Cortex-M3 | 2,000/2,000 replay samples, zero fixed-point mismatches; acceleration RMSE 0.150736 → 0.084446 m/s² | [Local firmware measurements](firmware/README.md) |
 
 Fusion, control, ROS and the full safety matrix were measured locally on 31 October 2026. The integration reruns the two exported safety cases and verifies their outcomes, duration, minimum clearance and localization RMSE against those saved matrix rows. [Replay checks and hashes](results/replay_integration.json).
+
+The firmware run was measured locally on 11 December 2026. Its separate 1 kHz pipeline processed 15,000 samples without queue drops, with ISR-to-task p99 3.56–3.76 µs in **QEMU virtual time**, and recovered from an injected task failure through watchdog NMI and reset. The 20-second simulator replay reduced acceleration error by 43.98%; EKF position RMSE remained approximately unchanged (0.712595 → 0.711686 m). These are emulated-MCU and synthetic-sensor results, with [original UART logs and source hashes](firmware/results/local-20261211/environment.json).
 
 The hardware rendering run used native Windows Chromium 156, NVIDIA driver 621.01 and actual RTX 3080 / ANGLE D3D11. It measured three-second windows at 1280×720 after 31 warmup intervals, synchronizing each GPU frame with `readPixels`. The safety scene has 12 draw calls. These are not a single-factor speedup comparison with the older fusion-only SwiftShader scene. [Rendering protocol and interactions](viz/README.md).
 
@@ -111,6 +114,7 @@ Calibration retains the original, identical calibration fields. Five axis sweeps
 - [`world_model/`](world_model/README.md): learned latent dynamics, recorded-action prediction and CEM model-predictive pushing control.
 - [`viz/`](viz/README.md): safety truth/estimate/covariance/fault inspection, a separate recorded-SLAM entry and a procedural point-cloud stress scene. The stress cloud is synthetic; recorded SLAM replay supplies trajectory data.
 - [`perception/`](perception/README.md): official retail photographs and product-box labels. Its box-spacing heuristic produces gap candidates; the dataset does not label gaps or robot obstacles.
+- [`firmware/`](firmware/README.md): FreeRTOS real-time IMU front-end on QEMU Cortex-M3 (ISR sampling, queues, priority scheduling, Q14 fixed-point filter, hardware watchdog). `tools/imu_bridge.py` replays the simulator's 100 Hz accelerometer through the firmware and feeds the filtered stream to the EKF; the firmware output is checked bit-for-bit against a Python model of the filter.
 
 ## Checks
 
@@ -119,6 +123,6 @@ PYTHONPATH=.:safety:perception python -m pytest --capture=sys -q tests safety/te
 (cd viz && npm ci && npm run typecheck && npm test && npm run build)
 ```
 
-One workflow runs six jobs: simulation, ROS 2, viewer/browser correctness, SLAM Python, native SLAM CPU and learning CPU contracts. The latter modules use their own pinned dependency locks and reproduction instructions. CI browser rendering is explicitly labeled SwiftShader software; the hardware table comes from the retained local NVIDIA run. Large datasets, training checkpoints and dependency caches stay outside Git.
+One workflow runs seven jobs: simulation, ROS 2, viewer/browser correctness, SLAM Python, native SLAM CPU, learning CPU contracts and FreeRTOS/QEMU firmware. The latter modules use their own pinned dependency locks and reproduction instructions. CI browser rendering is explicitly labeled SwiftShader software; the hardware table comes from the retained local NVIDIA run. Large datasets, training checkpoints and dependency caches stay outside Git.
 
 The source repositories were merged with unsquashed subtrees. Their original commits remain ancestors; [history provenance](results/source_history.json) records the source HEADs, actual import commands and ancestry checks.
