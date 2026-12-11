@@ -410,7 +410,6 @@ jobs:
           printf '%s\n' \
             "M3_CI_ROOT=$M3_CI_ROOT" \
             "M3_CI_PYTHON=$M3_CI_ROOT/venv/bin/python" \
-            "PIP_CACHE_DIR=$M3_CI_ROOT/pip-cache" \
             "TMPDIR=$M3_CI_ROOT/tmp" \
             "TORCH_HOME=$M3_CI_ROOT/torch-cache" \
             "MPLCONFIGDIR=$M3_CI_ROOT/matplotlib-cache" >> "$GITHUB_ENV"
